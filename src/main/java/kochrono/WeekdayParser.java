@@ -10,8 +10,8 @@ import java.util.regex.Pattern;
 final class WeekdayParser {
     static final Map<String, Integer> WEEKDAY = Map.of("일", 0, "월", 1, "화", 2, "수", 3, "목", 4, "금", 5, "토", 6);
     private static final Map<String, Integer> WEEK_WORDS = Map.of("지지난", -2, "저저번", -2, "지난", -1, "저번", -1,
-            "이번", 0, "다음", 1, "다다음", 2, "다담", 2, "담", 1);
-    private static final String WEEK_WORD = "지지난|저저번|지난|저번|이번|다다음|다음|다담|담";
+            "이번", 0, "요번", 0, "다음", 1, "다다음", 2, "다담", 2, "담", 1);
+    private static final String WEEK_WORD = "지지난|저저번|지난|저번|요번|이번|다다음|다음|다담|담";
     private static final String DAY = "월|화|수|목|금|토|일";
     // 요일 글자만 쓸 때(규칙 36) 뒤에 와야 하는 것: 끝, 구두점, 시각("월 2시", "금 저녁"), 다른 요일 글자("수, 목"),
     // 조사("금에", "월까지"). "다음주 일정", "다음주 일 많아", "이번주 목 아파"의 일, 목은 요일이 아니다
