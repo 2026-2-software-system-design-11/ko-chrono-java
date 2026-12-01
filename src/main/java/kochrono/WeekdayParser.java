@@ -10,14 +10,20 @@ import java.util.regex.Pattern;
 final class WeekdayParser {
     static final Map<String, Integer> WEEKDAY = Map.of("일", 0, "월", 1, "화", 2, "수", 3, "목", 4, "금", 5, "토", 6);
     private static final Map<String, Integer> WEEK_WORDS = Map.of("지지난", -2, "저저번", -2, "지난", -1, "저번", -1,
-            "이번", 0, "다음", 1, "다다음", 2, "다담", 2, "담", 1);
-    private static final String WEEK_WORD = "지지난|저저번|지난|저번|이번|다다음|다음|다담|담";
+            "이번", 0, "요번", 0, "다음", 1, "다다음", 2, "다담", 2, "담", 1);
+    private static final String WEEK_WORD = "지지난|저저번|지난|저번|요번|이번|다다음|다음|다담|담";
     private static final String DAY = "월|화|수|목|금|토|일";
     // 요일 글자만 쓸 때(규칙 36) 뒤에 와야 하는 것: 끝, 구두점, 시각("월 2시", "금 저녁"), 다른 요일 글자("수, 목"),
     // 조사("금에", "월까지"). "다음주 일정", "다음주 일 많아", "이번주 목 아파"의 일, 목은 요일이 아니다
     private static final String DAY_ALONE = "(?=\\s*$|\\s*[,.!?~～)]|\\s*(?:\\d|오전|오후|새벽|아침|점심|낮(?!잠)|저녁|밤(?!새)|(?:"
             + DAY + ")(?![가-힣]))|(?:에|엔|은|는|도|나|이나|쯤)(?![가-힣])|에는|까지|부터)";
 
+    // 주, 달과 이어진 낱말이 거기서 끝나는지: 뒤가 한글이 아니거나 끝이거나 조사. "다음주제출"의 "주제"는 끝나지 않는다
+    static final String WORD_END = "(?=[^가-힣]|$|(?:을|를|이|가|은|는|도|에서|에는|에도|에|의|으로|로|과|와|만|까지|부터|랑|하고|이나|나)"
+            + "(?![가-힣]))";
+    // 주 바로 뒤에 붙어 날짜가 아닌 낱말이 되는 것: "이번 주도권", "요번 주문", "이번 주의 일기", "이번 주내 정리".
+    // 그 밖의 말은 붙어도 읽는다 ("다음주회의", "다음주제출", "이번주안에당근지원"). SPEC.md 주와 달을 가리키는 말
+    private static final String NOT_WEEK = "(?!(?:도권|도적|안점|문|소|제|인공|인|식)" + WORD_END + "|의|내(?!로|에|내))";
     // "이번 주말", "다음주말", "지난 주말"은 그 주의 토요일
     private static final Pattern WEEKEND = JsRegex.compile("(" + WEEK_WORD + ")\\s*주말");
     // "월~금", "화~목요일"은 두 조각 (KoChrono가 "~"로 구간을 합친다)
@@ -56,7 +62,7 @@ final class WeekdayParser {
     private static final Pattern BARE = JsRegex.compile("(?<![가-힣])(월|화|수|목|금|토|일)(?:요일|욜)");
     // "다음주", "이번주" 단독 (요일 없음)은 그 주의 시작 요일
     private static final Pattern WEEK_ONLY = JsRegex.compile(
-            "(" + WEEK_WORD + ")\\s*주(\\s*이맘때)?(?!\\s*(?:" + DAY + ")(?:요일|욜|" + DAY_ALONE + "))");
+            "(" + WEEK_WORD + ")\\s*주" + NOT_WEEK + "(\\s*이맘때)?(?!\\s*(?:" + DAY + ")(?:요일|욜|" + DAY_ALONE + "))");
 
     private WeekdayParser() {
     }

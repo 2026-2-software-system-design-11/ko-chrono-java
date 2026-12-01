@@ -44,7 +44,8 @@ final class OffsetParser {
                 continue;
             }
             Long n = KoreanNumber.parse(m.group(3) != null ? m.group(3) : m.group(1));
-            if (n == null) {
+            // 달은 "두 달", "2달"로 센다. "이달 안에"의 "이"는 2가 아니라 이번이다 (RelativeMonthParser)
+            if (n == null || "이".equals(m.group(1)) && "달".equals(m.group(2))) {
                 continue;
             }
             long sign = m.group(4).equals("전") ? -1 : 1;
