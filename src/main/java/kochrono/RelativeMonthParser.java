@@ -13,10 +13,10 @@ final class RelativeMonthParser {
     private static final Map<String, Components.MonthPart> PART = Map.of(
             "초", Components.MonthPart.START, "중순", Components.MonthPart.MIDDLE, "말", Components.MonthPart.END);
 
-    // "이번달 말", "다음 달 초", "이번달 중순", "다음달", "다음달 이맘때", "월초", "월말". "이번 달력"은 아니다.
+    // "이번달 말", "다음 달 초", "이번달 중순", "다음달", "다음달 이맘때", "월초", "월말". "이번 달력", "이달리아", "이 달걀", "이달의"는 아니다.
     // "요번 달"은 이번 달이고, 앞에 한글이 없는 "이달", "이 달"도 이번 달이다 ("같이 달"은 아니다)
     private static final Pattern RE = JsRegex.compile(
-            "(지난|저번|요번|이번|다다음|다음|담|(?<![가-힣])이)\\s*달(?:\\s*(초|중순|말|이맘때)|" + WeekdayParser.UNIT_END + ")"
+            "(지난|저번|요번|이번|다다음|다음|담|(?<![가-힣])이)\\s*달(?!력|리|걀|의)\\s*(초|중순|말|이맘때)?"
                     + "|(?<![가-힣])월(초|말)");
     // "11월 말", "12월 초" (absoluteDate의 월 단독과 겹치지만 초, 중순, 말이 있으면 이쪽이 길어서 남는다)
     private static final Pattern ABS_PART = JsRegex.compile("(?<![\\d가-힣])(\\d{1,2})\\s*월\\s*(초|중순|말)");

@@ -7,6 +7,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -37,9 +38,44 @@ class WeekMonthWordsTest {
     }
 
     @Test @DisplayName("주와 달 뒤에 낱말이 이어지면 읽지 않는다") void insideWords() {
-        for (String text : List.of("이번 달력 정리", "이번 주도권 회의", "이번 주안점 정리", "이번 주내 정리", "다음주일정 공유",
-                "이번 주의 일기", "이번 달의 목표")) {
+        for (String text : List.of("이번 달력 정리", "이번 주도권 회의", "이번 주안점 정리", "이번 주내 정리", "이번주내당근지원",
+                "이번 주의 일기", "이번 달의 목표", "다음주제출", "다음주소풍", "다음주인터뷰")) {
             assertEquals(List.of(), texts(text), text);
+        }
+    }
+
+    /** 결과를 develop(bf589fd)에서 뽑은 값과 같은 꼴로: [글@자리 날짜 end 끝] */
+    private static String shown(String text) {
+        StringBuilder out = new StringBuilder();
+        for (ParseResult r : all(text, TUE, WeekStart.MONDAY)) {
+            out.append('[').append(r.text()).append('@').append(r.index()).append(' ').append(r.date().toLocalDateTime())
+                    .append(r.end() != null ? " end " + r.end().toLocalDateTime() : "").append(r.hasTime() ? " t" : "").append(']');
+        }
+        return out.toString();
+    }
+
+    @Test @DisplayName("주와 달 뒤에 제목을 붙여 써도 develop(bf589fd)처럼 읽는다") void glued() {
+        Map<String, List<String>> cases = Map.of(
+                "[이번주안에@0 2026-12-01T14:00 end 2026-12-06T23:59]", List.of("이번주안에당근지원"),
+                "[다음주@0 2026-12-07T00:00]", List.of("다음주회의", "다음주일정", "다음주에당근지원", "다음주는당근지원",
+                        "다음주도당근지원", "다음주랑당근지원", "다음주부터당근지원", "다음주쯤당근지원", "다음주초당근지원", "다음주중에당근지원",
+                        "다음주금 당근 지원"),
+                "[이번주@0 2026-11-30T00:00]", List.of("이번주과제", "이번주당근지원", "이번주중당근지원", "이번주동안당근지원"),
+                "[이번달@0 2026-12-01T00:00]", List.of("이번달월세", "이번달당근지원"),
+                "[다음달@0 2027-01-01T00:00]", List.of("다음달여행", "다음달당근지원", "다음달중당근지원", "다음달부터당근지원"));
+        cases.forEach((want, texts) -> texts.forEach(text -> assertEquals(want, shown(text), text)));
+        for (String[] c : new String[][] {{"이번주내로당근지원", "[이번주내로@0 2026-12-01T14:00 end 2026-12-06T23:59]"},
+                {"이번주까지당근지원", "[이번주까지@0 2026-12-01T14:00 end 2026-12-06T23:59]"},
+                {"이번달안에당근지원", "[이번달안에@0 2026-12-01T14:00 end 2026-12-31T23:59]"},
+                {"다음주까지당근지원", "[다음주까지@0 2026-12-01T14:00 end 2026-12-13T23:59]"},
+                {"이번주내내당근지원", "[이번주내내@0 2026-11-30T00:00 end 2026-12-06T23:59]"},
+                {"다음주내로당근지원", "[다음주내로@0 2026-12-01T14:00 end 2026-12-13T23:59]"},
+                {"이번주중으로당근지원", "[이번주중으로@0 2026-12-01T14:00 end 2026-12-06T23:59]"},
+                {"지난주당근지원", "[지난주@0 2026-11-23T00:00]"}, {"담주당근지원", "[담주@0 2026-12-07T00:00]"},
+                {"다다음주당근지원", "[다다음주@0 2026-12-14T00:00]"},
+                {"요번주안에당근지원", "[요번주안에@0 2026-12-01T14:00 end 2026-12-06T23:59]"},
+                {"이달안에당근지원", "[이달안에@0 2026-12-01T14:00 end 2026-12-31T23:59]"}}) {
+            assertEquals(c[1], shown(c[0]), c[0]);
         }
     }
 

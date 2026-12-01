@@ -18,10 +18,9 @@ final class WeekdayParser {
     private static final String DAY_ALONE = "(?=\\s*$|\\s*[,.!?~～)]|\\s*(?:\\d|오전|오후|새벽|아침|점심|낮(?!잠)|저녁|밤(?!새)|(?:"
             + DAY + ")(?![가-힣]))|(?:에|엔|은|는|도|나|이나|쯤)(?![가-힣])|에는|까지|부터)";
 
-    // 주와 달을 가리키는 말 바로 뒤에 붙어도 되는 것: 한글이 아닌 것, 끝, 조사, 기간 말. 기간 말 뒤에는 조사가 하나 더 와도 된다.
-    // "이번 달력", "이번 주도권", "이번 주내 정리", "이번 주의 일기"처럼 낱말이 이어지면 날짜가 아니다 (SPEC.md 주와 달을 가리키는 말)
-    static final String UNIT_END = "(?=(?:초|중|동안|이내|안(?=에|으로)|내내|내(?=로|에))?"
-            + "(?:에는|에도|에서|에|엔|은|는|도|까지는|까지|부터는|부터|쯤|께|이나|나|랑|하고|으로|로|만)?(?![가-힣]))";
+    // 주 바로 뒤에 붙어 날짜가 아닌 낱말이 되는 것: "이번 주도권", "요번 주문", "이번 주의 일기", "이번 주내 정리".
+    // 그 밖의 말은 붙어도 읽는다 ("다음주회의", "이번주안에당근지원"). SPEC.md 주와 달을 가리키는 말
+    private static final String NOT_WEEK = "(?!도(?:권|적|하)|안점|문|소|제|인|식|의|내(?!로|에|내))";
     // "이번 주말", "다음주말", "지난 주말"은 그 주의 토요일
     private static final Pattern WEEKEND = JsRegex.compile("(" + WEEK_WORD + ")\\s*주말");
     // "월~금", "화~목요일"은 두 조각 (KoChrono가 "~"로 구간을 합친다)
@@ -60,7 +59,7 @@ final class WeekdayParser {
     private static final Pattern BARE = JsRegex.compile("(?<![가-힣])(월|화|수|목|금|토|일)(?:요일|욜)");
     // "다음주", "이번주" 단독 (요일 없음)은 그 주의 시작 요일
     private static final Pattern WEEK_ONLY = JsRegex.compile(
-            "(" + WEEK_WORD + ")\\s*주(?:(\\s*이맘때)|" + UNIT_END + ")(?!\\s*(?:" + DAY + ")(?:요일|욜|" + DAY_ALONE + "))");
+            "(" + WEEK_WORD + ")\\s*주" + NOT_WEEK + "(\\s*이맘때)?(?!\\s*(?:" + DAY + ")(?:요일|욜|" + DAY_ALONE + "))");
 
     private WeekdayParser() {
     }
