@@ -2,10 +2,10 @@
 
 "다음주 화요일 오후 3시" 같은 한국어 문장에서 날짜와 시각을 찾아 값으로 바꾸는 Java 라이브러리입니다.
 
-[ko-chrono](https://github.com/jwn7/ko-chrono)(TypeScript, MIT)를 Java로 옮긴 것입니다. 옮긴 기준은 원본 커밋 [`bdc0f2f`](https://github.com/jwn7/ko-chrono/tree/bdc0f2f6e32863b5ea6d929074240e5d94f1799b)입니다. 원본의 `src/`와 `tests/`를 옮겼고, 원본 시험을 모두 Java 시험으로 옮겨 같은 결과가 나오는지 확인합니다.
+[ko-chrono](https://github.com/jwn7/ko-chrono)(TypeScript, MIT)를 Java로 옮긴 것입니다. 옮긴 기준은 원본 커밋 [`bdc0f2f`](https://github.com/jwn7/ko-chrono/tree/bdc0f2f6e32863b5ea6d929074240e5d94f1799b)입니다. 원본의 `src/`와 `tests/`를 옮겼고, 원본 시험을 모두 Java 시험으로 옮겨 같은 결과가 나오는 것을 확인했습니다. 그 뒤로는 원본을 따라가지 않고, planning-pet-app의 일정 입력에 필요한 대로 고쳐 나갑니다.
 
-- 지원하는 표현과 결과: [SPEC.md](SPEC.md) (원본 명세를 옮긴 것)
-- 옮기며 바꾼 것과 그 이유: [docs/porting.md](docs/porting.md)
+- 지원하는 표현과 결과: [SPEC.md](SPEC.md) (원본 명세를 옮긴 데서 시작)
+- 처음 옮기며 바꾼 것과 그 이유: [docs/porting.md](docs/porting.md)
 
 ## 요구 사항
 

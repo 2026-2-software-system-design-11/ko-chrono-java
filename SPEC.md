@@ -1,6 +1,6 @@
 # ko-chrono-java 동작 명세
 
-원본 [ko-chrono](https://github.com/jwn7/ko-chrono)의 `SPEC.md`(커밋 [`bdc0f2f`](https://github.com/jwn7/ko-chrono/blob/bdc0f2f6e32863b5ea6d929074240e5d94f1799b/SPEC.md))를 옮긴 것이다. 동작은 원본과 같고, API와 결과 표기만 Java에 맞게 바꿨다. 원본의 앞으로 할 일 목록과 예문 수집 양식은 동작 명세가 아니라서 옮기지 않았다.
+원본 [ko-chrono](https://github.com/jwn7/ko-chrono)의 `SPEC.md`(커밋 [`bdc0f2f`](https://github.com/jwn7/ko-chrono/blob/bdc0f2f6e32863b5ea6d929074240e5d94f1799b/SPEC.md))를 옮긴 데서 시작했다. 옮길 때는 동작을 원본과 같게 두고 API와 결과 표기만 Java에 맞게 바꿨다. 그 뒤로는 이 저장소의 동작을 적으며, 원본과 다를 수 있다. 원본의 앞으로 할 일 목록과 예문 수집 양식은 동작 명세가 아니라서 옮기지 않았다.
 
 기준일: 2026-10-30 (금) 14:00. 아래 "결과"는 모두 이 기준이다. 날짜는 결과의 `date()`, 구간이나 마감의 끝은 `end()`를 뜻한다.
 
