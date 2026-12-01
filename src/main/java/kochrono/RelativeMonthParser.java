@@ -20,6 +20,9 @@ final class RelativeMonthParser {
             "(지난|저번|요번|이번|다다음|다음|담|(?<![가-힣])이)\\s*달(?!(?:력|리기|리아|걀)" + WeekdayParser.WORD_END + "|의)"
                     + "\\s*(초|중순|말|이맘때)?"
                     + "|(?<![가-힣])월(초|말)");
+    // "요번", "이"는 원본에 없던 말이라 "달" 뒤에 낱말 끝, 기간 말, 초, 중순, 말, 이맘때가 올 때만 읽는다 ("이 달팽이", "이 달러"는 아니다)
+    private static final Pattern NEW_WORD_TAIL = JsRegex.compile(
+            "안에|안으로|내로|내내|중|이내|동안|까지|부터|초|중순|말|이맘때|" + WeekdayParser.WORD_END);
     // "11월 말", "12월 초" (absoluteDate의 월 단독과 겹치지만 초, 중순, 말이 있으면 이쪽이 길어서 남는다)
     private static final Pattern ABS_PART = JsRegex.compile("(?<![\\d가-힣])(\\d{1,2})\\s*월\\s*(초|중순|말)");
     // 업무용 한자어 달: "익월 초", "금월 말까지", "전월 실적". "전월세"는 제외
@@ -37,6 +40,11 @@ final class RelativeMonthParser {
                 c.monthOffset = 0L;
                 c.monthPart = PART.get(m.group(3));
             } else {
+                int after = text.indexOf('달', m.start(1) + m.group(1).length()) + 1;
+                if ((m.group(1).equals("요번") || m.group(1).equals("이"))
+                        && !NEW_WORD_TAIL.matcher(text).region(after, text.length()).lookingAt()) {
+                    continue;
+                }
                 c.monthOffset = WORDS.get(m.group(1));
                 if ("이맘때".equals(m.group(2))) {
                     c.sameDay = true;
